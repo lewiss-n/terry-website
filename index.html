@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terry Wanjugu — Communications Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
+:root {
+  --o1:#FFB300; --o2:#FF8C00; --o3:#D95F00;
+  --grad: linear-gradient(135deg,#FFB300 0%,#FF8C00 55%,#D95F00 100%);
+  --gtext: linear-gradient(100deg,#FFB300,#FF6200);
+  --ease: cubic-bezier(.4,0,.2,1);
+  --t: .22s;
+}
+[data-theme="dark"]{
+  --bg:#0b0b0d; --bg2:#111115; --bg3:#18181d; --bgc:#1c1c22;
+  --bgh:#222228; --bdr:rgba(255,255,255,.07);
+  --bdh:rgba(255,140,0,.32); --t1:#f0f0f2;
+  --t2:rgba(240,240,242,.62); --t3:rgba(240,240,242,.34);
+  --nb:rgba(11,11,13,.84); --ib:rgba(255,255,255,.05);
+  --sc:rgba(255,140,0,.08); --sh:0 2px 8px rgba(0,0,0,.45),0 12px 32px rgba(0,0,0,.32);
+  --nl:rgba(255,255,255,.055);
+}
+[data-theme="light"]{
+  --bg:#fafafa; --bg2:#f3f3f0; --bg3:#eaeae6; --bgc:#ffffff;
+  --bgh:#f0f0ec; --bdr:rgba(0,0,0,.08);
+  --bdh:rgba(255,140,0,.4); --t1:#111111;
+  --t2:rgba(17,17,17,.58); --t3:rgba(17,17,17,.34);
+  --nb:rgba(250,250,250,.88); --ib:rgba(0,0,0,.04);
+  --sc:rgba(255,140,0,.06); --sh:0 1px 4px rgba(0,0,0,.07),0 8px 24px rgba(0,0,0,.05);
+  --nl:rgba(0,0,0,.06);
+}
+
+/* ─────────────────────────────────────────
+   RESET + BASE
+───────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--t1);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;
+  font-size:16px;line-height:1.6;overflow-x:hidden;
+  transition:background var(--t) var(--ease),color var(--t) var(--ease);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ─────────────────────────────────────────
+   CURSOR GLOW
+───────────────────────────────────────── */
+#cg{
+  position:fixed;pointer-events:none;z-index:0;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,var(--sc) 0%,transparent 68%);
+  transform:translate(-50%,-50%);
+  transition:opacity .5s;will-change:transform;
+}
+
+/* ─────────────────────────────────────────
+   NAV
+───────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:58px;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--nb);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:.5px solid var(--bdr);
+  transition:background var(--t) var(--ease);
+}
+.nav-name{
+  font-family:'Lora',serif;font-weight:700;font-size:1rem;
+  letter-spacing:-.02em;color:var(--t1);text-decoration:none;
+}
+.nav-name span{
+  background:var(--gtext);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-pills{
+  display:flex;gap:0;list-style:none;
+  background:var(--bg3);border:.5px solid var(--bdr);
+  border-radius:100px;padding:3px;
+}
+.nav-pills a{
+  display:block;color:var(--t2);text-decoration:none;
+  font-size:.78rem;font-weight:500;padding:.32rem .9rem;
+  border-radius:100px;letter-spacing:-.01em;
+  transition:color var(--t),background var(--t);
+}
+.nav-pills a:hover{color:var(--t1);background:var(--bgh)}
+.nav-r{display:flex;align-items:center;gap:.65rem}
+.tbtn{
+  width:34px;height:34px;border-radius:50%;
+  border:.5px solid var(--bdr);background:var(--bg3);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--t2);transition:background var(--t),color var(--t);
+}
+.tbtn:hover{background:var(--bgh);color:var(--o2)}
+.tbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.imoon{display:none}
+[data-theme="dark"] .isun{display:none}
+[data-theme="dark"] .imoon{display:block}
+.ncta{
+  background:var(--grad);color:#000;
+  padding:.42rem 1.1rem;border-radius:100px;
+  font-weight:600;font-size:.8rem;text-decoration:none;
+  letter-spacing:-.01em;
+  transition:opacity var(--t),transform var(--t);
+}
+.ncta:hover{opacity:.86;transform:translateY(-1px)}
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:7rem 5% 4rem;position:relative;overflow:hidden;
+}
+.h-amb{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 68% 40%,rgba(255,140,0,.11) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 55% at 5% 78%,rgba(210,70,0,.07) 0%,transparent 60%);
+}
+[data-theme="light"] .h-amb{
+  background:
+    radial-gradient(ellipse 60% 50% at 68% 40%,rgba(255,140,0,.08) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 55% at 5% 78%,rgba(210,70,0,.04) 0%,transparent 60%);
+}
+.h-inner{
+  max-width:1160px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+  position:relative;z-index:1;
+}
+.h-eye{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--o2);margin-bottom:1.5rem;
+}
+.h-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--o2);
+  animation:hpulse 2.4s ease-in-out infinite;
+}
+@keyframes hpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+
+/* BIG NAME */
+.h-name{
+  font-family:'Lora',serif;
+  font-size:clamp(3.2rem,5.5vw,6rem);
+  line-height:.98;font-weight:700;
+  letter-spacing:-.035em;
+  margin-bottom:.6rem;
+  color:var(--t1);
+}
+.h-name .g{
+  background:var(--gtext);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.h-role{
+  font-size:clamp(1rem,1.5vw,1.25rem);
+  color:var(--t2);font-weight:300;letter-spacing:.01em;
+  margin-bottom:1.75rem;font-style:italic;
+  font-family:'Lora',serif;
+}
+.h-tag{
+  display:inline-block;
+  background:rgba(255,140,0,.1);border:.5px solid rgba(255,140,0,.25);
+  color:var(--o2);font-size:.72rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;padding:.3rem .8rem;border-radius:100px;
+  margin-bottom:1.75rem;
+}
+.h-line{
+  width:48px;height:2px;
+  background:var(--grad);border-radius:2px;margin-bottom:1.75rem;
+}
+.h-sub{
+  font-size:.975rem;color:var(--t2);line-height:1.78;
+  max-width:420px;letter-spacing:-.01em;margin-bottom:2rem;
+}
+.h-ctas{display:flex;gap:.65rem;flex-wrap:wrap}
+.bp{
+  background:var(--grad);color:#000;
+  padding:.72rem 1.65rem;border-radius:100px;
+  font-weight:600;font-size:.875rem;letter-spacing:-.01em;
+  text-decoration:none;display:inline-block;
+  transition:opacity var(--t),transform var(--t);
+}
+.bp:hover{opacity:.88;transform:translateY(-1px)}
+.bg{
+  border:.5px solid var(--bdr);color:var(--t1);
+  background:var(--bg3);padding:.72rem 1.65rem;
+  border-radius:100px;font-weight:500;font-size:.875rem;
+  letter-spacing:-.01em;text-decoration:none;display:inline-block;
+  transition:border-color var(--t),background var(--t);
+}
+.bg:hover{border-color:var(--bdh);background:var(--bgh)}
+
+/* hero visual */
+.h-vis{display:flex;justify-content:center;align-items:center;position:relative}
+.h-ring{
+  width:340px;height:340px;border-radius:50%;
+  border:.5px solid rgba(255,140,0,.18);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.h-ring::before{
+  content:'';position:absolute;inset:22px;border-radius:50%;
+  border:.5px solid rgba(255,140,0,.07);
+}
+.h-ring img{width:195px;height:195px;object-fit:contain;position:relative;z-index:1}
+.chip{
+  position:absolute;background:var(--bgc);
+  border:.5px solid var(--bdr);border-radius:12px;
+  padding:.6rem .95rem;box-shadow:var(--sh);
+  transition:border-color var(--t);
+}
+.chip:hover{border-color:var(--bdh)}
+.chip .cv{
+  font-family:'Lora',serif;font-size:1.3rem;font-weight:700;
+  background:var(--gtext);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;
+  display:block;line-height:1.1;
+}
+.chip .cl{font-size:.65rem;color:var(--t3);font-weight:500;white-space:nowrap}
+.c1{top:20px;right:-22px} .c2{bottom:44px;left:-30px} .c3{top:46%;right:-38px;transform:translateY(-50%)}
+
+/* ─────────────────────────────────────────
+   DIVIDER
+───────────────────────────────────────── */
+.ndiv{height:.5px;background:var(--nl);max-width:1160px;margin:0 auto}
+
+/* ─────────────────────────────────────────
+   SECTIONS
+───────────────────────────────────────── */
+section{padding:5.5rem 5%;position:relative}
+.wrap{max-width:1160px;margin:0 auto}
+.slabel{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.68rem;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--o2);margin-bottom:.7rem;
+}
+.slabel::before{content:'';display:block;width:16px;height:1px;background:var(--o2);opacity:.7}
+h2{
+  font-family:'Lora',serif;
+  font-size:clamp(1.75rem,3vw,2.6rem);
+  font-weight:700;line-height:1.12;letter-spacing:-.022em;
+  color:var(--t1);margin-bottom:.9rem;
+}
+.ssub{color:var(--t2);font-size:.975rem;line-height:1.78;max-width:520px;letter-spacing:-.01em}
+
+/* ─────────────────────────────────────────
+   BENTO — ABOUT
+───────────────────────────────────────── */
+#about{background:var(--bg2)}
+.bento{
+  display:grid;gap:1rem;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:auto;
+  max-width:1160px;margin:2.5rem auto 0;
+}
+.bc{
+  background:var(--bgc);border:.5px solid var(--bdr);
+  border-radius:20px;padding:1.75rem;
+  box-shadow:var(--sh);overflow:hidden;position:relative;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+}
+.bc::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,140,0,.06) 0%,transparent 58%);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.bc:hover{border-color:var(--bdh);transform:translateY(-2px);box-shadow:var(--sh),0 0 0 1px rgba(255,140,0,.07)}
+.bc:hover::before{opacity:1}
+
+.b-story{grid-column:span 5;grid-row:span 2}
+.b-quote{grid-column:span 4}
+.b-stat1{grid-column:span 3}
+.b-stat2{grid-column:span 3}
+.b-stat3{grid-column:span 3}
+.b-skills-mini{grid-column:span 4}
+.b-open{grid-column:span 5}
+
+.bc-label{
+  font-size:.65rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--o2);margin-bottom:.8rem;
+}
+.bc-body{color:var(--t2);font-size:.88rem;line-height:1.8;letter-spacing:-.005em}
+
+/* story card */
+.b-story .story-name{
+  font-family:'Lora',serif;font-size:1.9rem;font-weight:700;
+  line-height:1.1;letter-spacing:-.025em;color:var(--t1);margin-bottom:.5rem;
+}
+.b-story .story-name span{
+  background:var(--gtext);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;
+}
+.b-story .story-role{
+  font-family:'Lora',serif;font-style:italic;
+  font-size:.95rem;color:var(--t3);margin-bottom:1.25rem;
+}
+.b-story .story-body{color:var(--t2);font-size:.875rem;line-height:1.82;letter-spacing:-.005em}
+
+/* quote card */
+.b-quote .quote-mark{
+  font-family:'Lora',serif;font-size:3.5rem;font-weight:700;
+  color:var(--o2);line-height:.7;margin-bottom:.6rem;display:block;opacity:.7;
+}
+.b-quote blockquote{
+  font-family:'Lora',serif;font-size:1rem;font-style:italic;
+  color:var(--t2);line-height:1.65;
+}
+
+/* stat cards */
+.b-stat1,.b-stat2,.b-stat3{
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.stat-num{
+  font-family:'Lora',serif;font-size:2.6rem;font-weight:700;
+  background:var(--gtext);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.stat-desc{font-size:.78rem;color:var(--t3);line-height:1.5;margin-top:.4rem}
+
+/* skills mini */
+.skill-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
+.sk{
+  background:var(--bg3);border:.5px solid var(--bdr);
+  border-radius:8px;padding:.3rem .7rem;
+  font-size:.75rem;color:var(--t2);font-weight:500;
+  transition:border-color .2s,color .2s;
+}
+.sk:hover{border-color:var(--bdh);color:var(--o2)}
+
+/* open to card */
+.b-open{
+  background:linear-gradient(135deg,rgba(255,179,0,.08) 0%,rgba(217,95,0,.06) 100%);
+  border-color:rgba(255,140,0,.18);
+}
+.b-open .open-title{
+  font-family:'Lora',serif;font-size:1.35rem;font-weight:700;
+  color:var(--t1);line-height:1.2;margin-bottom:.6rem;letter-spacing:-.015em;
+}
+.b-open .open-body{color:var(--t2);font-size:.875rem;line-height:1.75}
+.b-open .open-cta{
+  display:inline-block;margin-top:1.25rem;
+  background:var(--grad);color:#000;
+  padding:.55rem 1.25rem;border-radius:100px;
+  font-size:.8rem;font-weight:600;letter-spacing:-.01em;
+  text-decoration:none;transition:opacity var(--t),transform var(--t);
+}
+.b-open .open-cta:hover{opacity:.86;transform:translateY(-1px)}
+
+/* ─────────────────────────────────────────
+   PROJECTS
+───────────────────────────────────────── */
+#projects{background:var(--bg)}
+.ph{
+  max-width:1160px;margin:0 auto 3rem;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:1rem;
+}
+.plist{display:flex;flex-direction:column;gap:1.5rem;max-width:1160px;margin:0 auto}
+.pcard{
+  background:var(--bgc);border:.5px solid var(--bdr);
+  border-radius:22px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;
+  box-shadow:var(--sh);position:relative;
+  transition:border-color .3s,box-shadow .3s,transform .3s;
+}
+.pcard::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,140,0,.04) 0%,transparent 55%);
+  opacity:0;transition:opacity .35s;pointer-events:none;z-index:1;
+}
+.pcard:hover{border-color:var(--bdh);transform:translateY(-3px);box-shadow:var(--sh),0 20px 56px rgba(0,0,0,.13)}
+.pcard:hover::before{opacity:1}
+.pcard.rev{direction:rtl}
+.pcard.rev>*{direction:ltr}
+.piw{position:relative;overflow:hidden;min-height:340px}
+.piw img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:top left;display:block;
+  transition:transform .55s ease;
+}
+.pcard:hover .piw img{transform:scale(1.04)}
+.pc{
+  padding:2rem 2.25rem;display:flex;flex-direction:column;
+  justify-content:space-between;position:relative;z-index:2;
+}
+.ptag{
+  display:inline-flex;font-size:.65rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--o2);background:rgba(255,140,0,.1);
+  border:.5px solid rgba(255,140,0,.24);
+  padding:.22rem .65rem;border-radius:100px;
+  margin-bottom:1rem;width:fit-content;
+}
+.pc h3{
+  font-family:'Lora',serif;font-size:1.5rem;font-weight:700;
+  line-height:1.18;letter-spacing:-.015em;color:var(--t1);margin-bottom:.6rem;
+}
+.clabel{
+  font-size:.62rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--o2);margin-bottom:.25rem;margin-top:.65rem;
+}
+.pc p{color:var(--t2);font-size:.84rem;line-height:1.75;letter-spacing:-.005em}
+.pstats{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  margin:1rem 0 .85rem;
+  padding:.85rem 0;
+  border-top:.5px solid var(--nl);
+  border-bottom:.5px solid var(--nl);
+}
+.pstat .val{
+  font-family:'Lora',serif;font-size:1.5rem;font-weight:700;
+  background:var(--gtext);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;
+  display:block;line-height:1.05;
+}
+.pstat .lbl{font-size:.6rem;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--t3)}
+.psvc{font-size:.74rem;color:var(--t3);line-height:1.65}
+.psvc strong{color:var(--t2);font-weight:500}
+
+/* ─────────────────────────────────────────
+   BACKGROUND BENTO
+───────────────────────────────────────── */
+#background{background:var(--bg2)}
+.bg-bento{
+  display:grid;gap:1rem;
+  grid-template-columns:repeat(3,1fr);
+  max-width:1160px;margin:2.5rem auto 0;
+}
+.bgc{
+  background:var(--bgc);border:.5px solid var(--bdr);
+  border-radius:20px;padding:2rem;box-shadow:var(--sh);
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+}
+.bgc::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,140,0,.06) 0%,transparent 55%);
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.bgc:hover{border-color:var(--bdh);transform:translateY(-2px);box-shadow:var(--sh),0 14px 40px rgba(0,0,0,.1)}
+.bgc:hover::before{opacity:1}
+.bgc .bnum{
+  font-family:'Lora',serif;font-size:1.9rem;font-weight:700;
+  background:var(--gtext);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.3rem;
+}
+.bgc h4{font-size:.9rem;font-weight:600;color:var(--t1);margin-bottom:.45rem;letter-spacing:-.01em}
+.bgc p{font-size:.82rem;color:var(--t3);line-height:1.7}
+
+/* ─────────────────────────────────────────
+   CONTACT
+───────────────────────────────────────── */
+#contact{background:var(--bg)}
+.ci{max-width:600px;margin:0 auto;text-align:center}
+.ci h2{margin-bottom:.7rem}
+.ci .ssub{margin:0 auto 2.25rem}
+.cf{display:flex;flex-direction:column;gap:.8rem;text-align:left}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.ff{display:flex;flex-direction:column;gap:.3rem}
+.ff label{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.ff input,.ff textarea{
+  background:var(--ib);border:.5px solid var(--bdr);
+  border-radius:11px;padding:.75rem 1rem;
+  color:var(--t1);font-family:'Inter',sans-serif;
+  font-size:.88rem;letter-spacing:-.01em;outline:none;
+  transition:border-color var(--t),box-shadow var(--t);
+}
+.ff input::placeholder,.ff textarea::placeholder{color:var(--t3)}
+.ff input:focus,.ff textarea:focus{
+  border-color:rgba(255,140,0,.4);
+  box-shadow:0 0 0 3px rgba(255,140,0,.08);
+}
+.ff textarea{min-height:110px;resize:vertical}
+.fs{text-align:center;margin-top:.4rem}
+.fs button{
+  background:var(--grad);color:#000;border:none;
+  padding:.78rem 2.1rem;border-radius:100px;
+  font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;
+  letter-spacing:-.01em;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.35rem;
+  transition:opacity var(--t),transform var(--t);
+}
+.fs button:hover{opacity:.88;transform:translateY(-1px)}
+#fsuc{display:none;text-align:center;color:var(--o2);font-size:.88rem;margin-top:.5rem}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer{
+  padding:1.6rem 5%;border-top:.5px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;background:var(--bg);
+  transition:background var(--t);
+}
+footer img{height:28px}
+footer p{font-size:.76rem;color:var(--t3)}
+
+/* ─────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────── */
+.fu{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.fu.v{opacity:1;transform:translateY(0)}
+
+/* stagger children in bento */
+.bento .bc:nth-child(1){transition-delay:.05s}
+.bento .bc:nth-child(2){transition-delay:.1s}
+.bento .bc:nth-child(3){transition-delay:.15s}
+.bento .bc:nth-child(4){transition-delay:.2s}
+.bento .bc:nth-child(5){transition-delay:.25s}
+.bento .bc:nth-child(6){transition-delay:.1s}
+.bento .bc:nth-child(7){transition-delay:.15s}
+
+/* number count-up animation */
+@keyframes countup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.stat-num.animated{animation:countup .6s ease forwards}
+
+/* rotating ring */
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+.h-ring-outer{
+  position:absolute;inset:-12px;border-radius:50%;
+  border:.5px dashed rgba(255,140,0,.12);
+  animation:spin-slow 30s linear infinite;
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media(max-width:960px){
+  .h-inner{grid-template-columns:1fr}
+  .h-vis{display:none}
+  .bento{grid-template-columns:1fr 1fr}
+  .b-story,.b-quote,.b-stat1,.b-stat2,.b-stat3,.b-skills-mini,.b-open{grid-column:span 1}
+  .b-story{grid-row:auto}
+  .bg-bento{grid-template-columns:1fr}
+  .pcard{grid-template-columns:1fr;direction:ltr!important}
+  .pcard.rev>*{direction:ltr}
+  .piw{min-height:210px}
+  .fr{grid-template-columns:1fr}
+  .nav-pills{display:none}
+  .ph{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:540px){
+  .bento{grid-template-columns:1fr}
+  .b-stat1,.b-stat2,.b-stat3{grid-column:span 1}
+}
+</style>
+</head>
+<body>
+
+<div id="cg"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#hero" class="nav-name">Terry <span>Wanjugu.</span></a>
+  <ul class="nav-pills">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#background">Background</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="tbtn" id="themeToggle" aria-label="Toggle theme">
+      <svg class="isun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="imoon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <a href="#contact" class="ncta">Let's Talk</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="h-amb"></div>
+  <div class="h-inner">
+    <div>
+      <div class="h-eye fu"><span class="h-dot"></span>Available for new partnerships</div>
+      <h1 class="h-name fu">Terry<br><span class="g">Wanjugu.</span></h1>
+      <p class="h-role fu">Communications Strategist & Nonprofit Leader</p>
+      <div class="h-line fu"></div>
+      <p class="h-sub fu">I help nonprofits communicate with precision — so your mission reaches the people who need to hear it most.</p>
+      <div class="h-ctas fu">
+        <a href="#projects" class="bp">See My Work</a>
+        <a href="#about" class="bg">My Story</a>
+      </div>
+    </div>
+    <div class="h-vis fu">
+      <div style="position:relative;width:340px;height:340px">
+        <div class="h-ring-outer"></div>
+        <div class="h-ring">
+          <img src="./logo.png" alt="Wanjugu Nderi logo">
+          <div class="chip c1"><span class="cv">104M</span><span class="cl">Impressions driven</span></div>
+          <div class="chip c2"><span class="cv">83%</span><span class="cl">Sales growth</span></div>
+          <div class="chip c3"><span class="cv">6</span><span class="cl">Major campaigns</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ndiv"></div>
+
+<!-- ═══ ABOUT — BENTO ═══ -->
+<section id="about">
+  <div class="wrap">
+    <div class="fu"><span class="slabel">About</span>
+    <h2>Built for nonprofits.<br>Proven in FMCG.</h2></div>
+  </div>
+
+  <div class="bento fu">
+    <!-- Story card — tall -->
+    <div class="bc b-story">
+      <div class="bc-label">Who I am</div>
+      <div class="story-name">Terry <span>Wanjugu</span></div>
+      <div class="story-role">Strategist · Storyteller · Nonprofit Co-founder</div>
+      <p class="story-body">A teenager who became a caregiver to her sister with Down Syndrome. That experience of showing up, with nothing but love and ingenuity, became the foundation of everything I do professionally.<br><br>Today I co-found Geuza Wazo Foundation in Nairobi — running real programs, raising real funds digitally. I don't just advise. I do the work.</p>
+      <img src="./logo.png" alt="Logo" style="width:52px;opacity:.35;margin-top:1.5rem">
+    </div>
+
+    <!-- Quote card -->
+    <div class="bc b-quote">
+      <span class="quote-mark">"</span>
+      <blockquote>I don't just consult. I run an active nonprofit. This is what's actually working.</blockquote>
+    </div>
+
+    <!-- Stat cards -->
+    <div class="bc b-stat1">
+      <div class="bc-label">Impressions driven</div>
+      <div class="stat-num" data-target="104">0</div>
+      <div class="stat-desc">million impressions across campaigns</div>
+    </div>
+    <div class="bc b-stat2">
+      <div class="bc-label">Sales growth</div>
+      <div class="stat-num" data-target="83">0</div>
+      <div class="stat-desc">% increase for a single campaign</div>
+    </div>
+    <div class="bc b-stat3">
+      <div class="bc-label">Positive sentiment</div>
+      <div class="stat-num" data-target="95">0</div>
+      <div class="stat-desc">% positive mentions across rebrand</div>
+    </div>
+
+    <!-- Skills mini -->
+    <div class="bc b-skills-mini">
+      <div class="bc-label">Capabilities</div>
+      <div class="skill-chips">
+        <span class="sk">Communications Strategy</span>
+        <span class="sk">Digital Fundraising</span>
+        <span class="sk">Nonprofit Storytelling</span>
+        <span class="sk">SEO</span>
+        <span class="sk">Website Content</span>
+        <span class="sk">Adobe Premiere Pro</span>
+        <span class="sk">Campaign Design</span>
+        <span class="sk">Influencer Strategy</span>
+      </div>
+    </div>
+
+    <!-- Open to -->
+    <div class="bc b-open">
+      <div class="bc-label">Open to</div>
+      <div class="open-title">Ready to help nonprofits that are serious about their message.</div>
+      <p class="open-body">Strategic communications · Digital fundraising · Storytelling that converts missions into movements.</p>
+      <a href="#contact" class="open-cta">Start a conversation →</a>
+    </div>
+  </div>
+</section>
+
+<div class="ndiv"></div>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects">
+  <div class="ph fu">
+    <div>
+      <span class="slabel">Selected Work</span>
+      <h2>Campaigns I've built</h2>
+    </div>
+    <p class="ssub" style="max-width:260px;text-align:right;font-size:.85rem">All for Dairyland — Kenya's leading dairy FMCG brand.</p>
+  </div>
+
+  <div class="plist">
+
+    <div class="pcard fu">
+      <div class="piw"><img src="./jua.jpeg" alt="Hii Jua Ni Ya Mvua campaign"></div>
+      <div class="pc">
+        <div>
+          <div class="ptag">Ice Cream · Social Campaign</div>
+          <h3>Hii Jua Ni Ya Dairyland</h3>
+          <p class="clabel">The Idea</p>
+          <p>Kenyans say "Hii Jua Ni Ya Mvua" on the hottest days. We borrowed that phrase and gave Dairyland the punchline — connecting the brand to a cultural truth no one else owned.</p>
+        </div>
+        <div>
+          <div class="pstats">
+            <div class="pstat"><span class="val">2.9%</span><span class="lbl">Avg engagement</span></div>
+            <div class="pstat"><span class="val">5M</span><span class="lbl">Impressions</span></div>
+          </div>
+          <p class="psvc"><strong>Services:</strong> Social Strategy, Campaign Design, Media Buying, Influencer Engagement</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard rev fu">
+      <div class="piw"><img src="./freedeam.jpeg" alt="Dairy Free Dream campaign"></div>
+      <div class="pc">
+        <div>
+          <div class="ptag">Product Launch · Vegan Ice Cream</div>
+          <h3>Dairy Free Dream</h3>
+          <p class="clabel">The Idea</p>
+          <p>Launching a vegan ice cream in a market that hadn't seen one. We made "dream" do double duty — aspirational for consumers, precise for people with lactose intolerance who just wanted to enjoy ice cream.</p>
+        </div>
+        <div>
+          <div class="pstats">
+            <div class="pstat"><span class="val">93%</span><span class="lbl">Positive mentions</span></div>
+            <div class="pstat"><span class="val">57M</span><span class="lbl">Earned media</span></div>
+            <div class="pstat"><span class="val">8M</span><span class="lbl">Impressions</span></div>
+          </div>
+          <p class="psvc"><strong>Services:</strong> Strategy, Design, Photography, Media Buying, Influencer, OOH</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard fu">
+      <div class="piw"><img src="./love.jpeg" alt="A Kenyan Love Language campaign"></div>
+      <div class="pc">
+        <div>
+          <div class="ptag">Chocolate · Rebrand</div>
+          <h3>A Kenyan Love Language</h3>
+          <p class="clabel">The Idea</p>
+          <p>New packaging needed a reason to exist. We looked at how Kenyans actually process emotion — and found that chocolate already played a role nobody had named. We named it.</p>
+        </div>
+        <div>
+          <div class="pstats">
+            <div class="pstat"><span class="val">95%</span><span class="lbl">Positive mentions</span></div>
+            <div class="pstat"><span class="val">70M</span><span class="lbl">Earned media</span></div>
+            <div class="pstat"><span class="val">18M</span><span class="lbl">Impressions</span></div>
+          </div>
+          <p class="psvc"><strong>Services:</strong> Strategy, Design, Photography, OOH, Truck Branding, Web</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard rev fu">
+      <div class="piw"><img src="./pastry.jpeg" alt="Pastry Artistry campaign"></div>
+      <div class="pc">
+        <div>
+          <div class="ptag">Compound Chocolate · Rebrand</div>
+          <h3>Pastry Artistry</h3>
+          <p class="clabel">The Idea</p>
+          <p>Rival products were eating Dairyland's shelf space. Instead of competing on price, we repositioned compound chocolate as the creative's essential tool — turning bakers into artists.</p>
+        </div>
+        <div>
+          <div class="pstats">
+            <div class="pstat"><span class="val">29%</span><span class="lbl">Sales increase</span></div>
+            <div class="pstat"><span class="val">27%</span><span class="lbl">Revenue growth</span></div>
+            <div class="pstat"><span class="val">10M</span><span class="lbl">Impressions</span></div>
+          </div>
+          <p class="psvc"><strong>Services:</strong> Campaign Design, Influencer, FOOH Activation, Recipe Hub</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard fu">
+      <div class="piw"><img src="./hot.jpeg" alt="Sip It Loud campaign"></div>
+      <div class="pc">
+        <div>
+          <div class="ptag">Hot Beverage · Launch</div>
+          <h3>Sip It Loud</h3>
+          <p class="clabel">The Idea</p>
+          <p>Drinking chocolate was seen as quiet and refined. Kenyans slurp. Loud, proud, unapologetic. We made that the campaign — showing creators popping up in matatus, markets, and churches, cup in hand.</p>
+        </div>
+        <div>
+          <div class="pstats">
+            <div class="pstat"><span class="val">104M</span><span class="lbl">Impressions</span></div>
+            <div class="pstat"><span class="val">7.6%</span><span class="lbl">Engagement rate</span></div>
+            <div class="pstat"><span class="val">83%</span><span class="lbl">Sales growth</span></div>
+          </div>
+          <p class="psvc"><strong>Services:</strong> Campaign Strategy, Influencer, Content Production, OOH & CGI</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard rev fu">
+      <div class="piw"><img src="./icecream.jpeg" alt="New Drip Same Dazzle campaign"></div>
+      <div class="pc">
+        <div>
+          <div class="ptag">Packaging Relaunch</div>
+          <h3>New Drip, Same Dazzle</h3>
+          <p class="clabel">The Idea</p>
+          <p>First redesign in eight years. We built an idea on a Kenyan truth: nobody throws away Dairyland tubs. The container becomes a storage bin, a lunch box, a household staple. "Mkebe For Everything."</p>
+        </div>
+        <div>
+          <div class="pstats">
+            <div class="pstat"><span class="val">121M</span><span class="lbl">Impressions</span></div>
+            <div class="pstat"><span class="val">11%</span><span class="lbl">Engagement rate</span></div>
+            <div class="pstat"><span class="val">43%</span><span class="lbl">Sales increase</span></div>
+          </div>
+          <p class="psvc"><strong>Services:</strong> Campaign Strategy, Guerilla Activation, Influencer, Social Management</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="ndiv"></div>
+
+<!-- ═══ BACKGROUND ═══ -->
+<section id="background">
+  <div class="wrap">
+    <div class="fu">
+      <span class="slabel">Background</span>
+      <h2>Where this expertise comes from</h2>
+    </div>
+    <div class="bg-bento fu">
+      <div class="bgc">
+        <div class="bnum">Agency</div>
+        <h4>KAPU Digital</h4>
+        <p>Senior Account Manager — leading strategy, creative direction, and client relationships across Kenya's top FMCG brands.</p>
+      </div>
+      <div class="bgc">
+        <div class="bnum">NGO</div>
+        <h4>Geuza Wazo Foundation</h4>
+        <p>Co-founder — active field programs, digital fundraising, content production, and community programs for children with developmental disabilities.</p>
+      </div>
+      <div class="bgc">
+        <div class="bnum">Edu</div>
+        <h4>CIM + Maasai Mara</h4>
+        <p>BA Communication & Journalism. CIM Level 4 Diploma in Professional Marketing from Strathmore University.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ndiv"></div>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="ci fu">
+    <span class="slabel" style="justify-content:center">Get In Touch</span>
+    <h2>Let's build something that lasts</h2>
+    <p class="ssub" style="margin:0 auto 2.25rem">Running a nonprofit? Need communications that actually move people? I'd like to hear from you.</p>
+    <form class="cf" onsubmit="handleSubmit(event)">
+      <div class="fr">
+        <div class="ff"><label>Your Name</label><input type="text" id="name" placeholder="Jane Mwangi" required></div>
+        <div class="ff"><label>Email</label><input type="email" id="email" placeholder="jane@org.org" required></div>
+      </div>
+      <div class="ff"><label>Organization</label><input type="text" id="org" placeholder="Nonprofit, brand, agency..."></div>
+      <div class="ff"><label>What are you working on?</label><textarea id="msg" placeholder="Tell me about your challenge..." required></textarea></div>
+      <div class="fs">
+        <button type="submit" id="sbtn">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;vertical-align:-2px;margin-right:6px;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.121 1.533 5.857L.057 23.625a.75.75 0 0 0 .921.903l5.964-1.94A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.504-5.234-1.384l-.376-.218-3.896 1.267 1.154-3.796-.24-.386A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Send via WhatsApp
+        </button>
+      </div>
+      <p id="fsuc">✓ WhatsApp is opening with your message ready — Terry will respond shortly!</p>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <img src="./logo.png" alt="Terry Wanjugu Nderi">
+  <p>© 2026 Terry Wanjugu Nderi · Nairobi, Kenya</p>
+</footer>
+
+<script>
+/* THEME */
+const T=document.getElementById('themeToggle'),H=document.documentElement;
+function setTheme(t){H.setAttribute('data-theme',t);localStorage.setItem('tw-theme',t)}
+T.addEventListener('click',()=>setTheme(H.getAttribute('data-theme')==='dark'?'light':'dark'));
+const sv=localStorage.getItem('tw-theme');
+if(sv)setTheme(sv);
+else if(window.matchMedia('(prefers-color-scheme:light)').matches)setTheme('light');
+
+/* CURSOR GLOW */
+const cg=document.getElementById('cg');
+let mx=window.innerWidth/2,my=window.innerHeight/2,cx=mx,cy=my;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+document.addEventListener('mouseleave',()=>cg.style.opacity='0');
+document.addEventListener('mouseenter',()=>cg.style.opacity='1');
+(function loop(){cx+=(mx-cx)*.09;cy+=(my-cy)*.09;cg.style.left=cx+'px';cg.style.top=cy+'px';requestAnimationFrame(loop)})();
+
+/* CARD SPOTLIGHT */
+document.querySelectorAll('.bc,.pcard,.bgc').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
+    c.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+  });
+});
+
+/* SCROLL FADE */
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')}),{threshold:.08});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+
+/* COUNT-UP ANIMATION */
+function countUp(el,target){
+  let s=null,duration=1400;
+  function step(ts){
+    if(!s)s=ts;
+    const p=Math.min((ts-s)/duration,1);
+    const ease=1-Math.pow(1-p,3);
+    el.textContent=Math.floor(ease*target)+(target>=80?'M' in el.dataset?'M':'%':'');
+    if(p<1)requestAnimationFrame(step);
+    else el.textContent=target+(el.closest('.b-stat1')?'M':el.closest('.b-stat2')?'%':'%');
+  }
+  requestAnimationFrame(step);
+}
+
+const statObs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    const el=e.target;
+    const t=parseInt(el.dataset.target);
+    const suffix=el.closest('.b-stat1')?'M':'%';
+    let s=null,dur=1400;
+    (function step(ts){
+      if(!s)s=ts;
+      const p=Math.min((ts-s)/dur,1);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=Math.floor(ease*t)+suffix;
+      if(p<1)requestAnimationFrame(step);
+      else el.textContent=t+suffix;
+    })(performance.now());
+    statObs.unobserve(el);
+  }
+}),{threshold:.5});
+document.querySelectorAll('.stat-num[data-target]').forEach(el=>statObs.observe(el));
+
+/* FORM — WhatsApp */
+function handleSubmit(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const org  = document.getElementById('org').value.trim();
+  const msg  = document.getElementById('msg').value.trim();
+
+  const text = [
+    `Hi Terry! I found you through your website and would love to connect.`,
+    ``,
+    `*Name:* ${name}`,
+    email ? `*Email:* ${email}` : null,
+    org   ? `*Organisation:* ${org}` : null,
+    ``,
+    `*Message:*`,
+    msg
+  ].filter(l => l !== null).join('\n');
+
+  const waNumber = '254708699044';
+  const waURL = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+
+  const b = document.getElementById('sbtn');
+  b.textContent = 'Opening WhatsApp…';
+  b.disabled = true;
+
+  setTimeout(() => {
+    window.open(waURL, '_blank');
+    document.getElementById('fsuc').style.display = 'block';
+    b.style.display = 'none';
+    e.target.reset();
+  }, 600);
+}
+</script>
+</body>
+</html>
